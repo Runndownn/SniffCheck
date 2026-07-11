@@ -22,7 +22,7 @@ Right now, this is just a demo. Some parts were built with help from friends and
 
 ## Flash it from your browser
 
-Open the web flahser: https://sniffcheck.github.io/SniffCheck/ or open `index.html` from this folder in Chrome or Edge on a desktop.
+Open the web flasher: https://sniffcheck.github.io/SniffCheck/ or open `index.html` from this folder in Chrome or Edge on a desktop.
 
 1. Plug a LilyGO T-Dongle C5 into a USB port.
 2. Click Install.
@@ -40,7 +40,7 @@ The image at `firmware/sniffcheck-merged.bin` is one merged build. It includes t
 
 SniffCheck listens to nearby Wi-Fi and Bluetooth activity, scores what it sees, and shows a verdict on its screen.
 
-It only listens. It does not connect to networks, transmit at other devices, or send data anywhere.
+It only listens. It does not connect to networks, transmit to other devices, or send data anywhere.
 
 If SniffCheck marks a network as safe, you can choose to connect your phone to that SSID. If everything looks risky, use cellular.
 
@@ -88,7 +88,7 @@ For now, this is the only board SniffCheck supports. As I keep prototyping, I pl
    * One click: Results
    * Two clicks: Settings
    * Hold about 1.5 seconds: Rescan
-   From there everything is 1, 2, or hold. Some splashes don't have room for all 3 options so if you don't see hold as an option its because I ran out of room on the screen, it still likely takes you to the previous or main splash. 
+   From there everything is 1, 2, or hold. Some screens do not have room for all three options. If you do not see hold as an option, it is because there was not enough room on the screen; holding the button will still likely return you to the previous or main screen.
 
 5. Connect your phone to an SSID only if SniffCheck marks it safe.
 
@@ -98,7 +98,7 @@ Lite mode is the original idea: a standalone RF audit tool that does not need an
 
 ## Updating
 
-There is no over the air update by design.
+There is no over-the-air update by design.
 
 SniffCheck does not phone home. To update it, flash it again.
 

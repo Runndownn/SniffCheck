@@ -1,1 +1,1 @@
-26c9b0e4dd56c7b12f54c7657162a4407eb417ed4ede8f287a2cc7aee03a5fa9  release-staging/firmware/sniffcheck-merged.bin
+2b01da4e8c625d003717c666ddd2057ef9fe1403a72df8b78351521068e987b3  firmware/sniffcheck-merged.bin
