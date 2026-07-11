@@ -11,6 +11,8 @@ import { connect } from "./esptool/index.js";
 
 const FIRMWARE_URL = "firmware/sniffcheck-merged.bin";
 const FLASH_OFFSET = 0x0;
+const BOOTLOADER_OFFSET = 0x2000;
+const ESP_IMAGE_MAGIC = 0xE9;
 
 const installBtn = document.getElementById("install");
 const logEl = document.getElementById("log");
@@ -62,16 +64,23 @@ installBtn.addEventListener("click", async () => {
       throw new Error("Wrong chip — this image is for the ESP32-C5 only.");
     }
 
+    log("Downloading firmware…");
+    const response = await fetch(FIRMWARE_URL);
+    if (!response.ok) {
+      throw new Error(`firmware fetch failed: ${response.status}`);
+    }
+
+    const buf = await response.arrayBuffer();
+    const firmware = new Uint8Array(buf);
+    if (firmware.length <= BOOTLOADER_OFFSET || firmware[BOOTLOADER_OFFSET] !== ESP_IMAGE_MAGIC) {
+      throw new Error("Downloaded firmware does not contain a valid ESP image at 0x2000.");
+    }
+
     stub = await esploader.runStub();
 
     log("Erasing flash…");
     await stub.eraseFlash();
 
-    log("Downloading firmware…");
-    const buf = await fetch(FIRMWARE_URL).then((r) => {
-      if (!r.ok) throw new Error(`firmware fetch failed: ${r.status}`);
-      return r.arrayBuffer();
-    });
     log(`Writing ${(buf.byteLength / 1048576).toFixed(2)} MB at 0x0…`);
 
     await stub.flashData(buf, (written) => setProgress(written, buf.byteLength), FLASH_OFFSET);
